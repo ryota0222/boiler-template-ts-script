@@ -20,7 +20,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "knip": "knip",
-    "depcruise": "depcruise src/",
+    "depcruise": "depcruise --output-type err-long src/",
     "lint:md": "markdownlint-cli2",
     "lint:actions": "actionlint",
     "lint:sh": "git ls-files --cached --others --exclude-standard '*.sh' | xargs shellcheck",
