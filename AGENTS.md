@@ -94,6 +94,10 @@ This repository runs a defense-in-depth setup to keep secrets (API keys, webhook
 - gitleaks is installed via `mise`; run it with `pnpm run scan:gitleaks`
 - For false positives, add an allowlist to `.gitleaks.toml` (gitleaks) or a `.secretlintignore` file (secretlint). Neither file exists by default.
 
+## Supply Chain Protection
+
+`pnpm-workspace.yaml` sets `minimumReleaseAge: 1440`, so pnpm does not install a version published less than a day ago. That leaves time for a hijacked release to be found and withdrawn. When no version in the range is old enough, the install fails with `ERR_PNPM_NO_MATURE_MATCHING_VERSION`: widen the range in `package.json` or wait, and do not add a `minimumReleaseAgeExclude` entry. Dependabot waits 3 days before it proposes a version update, so those pull requests are not affected; a security update is not delayed and may fail to install on its first day ([Dependabot options reference](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)).
+
 ## Subagent Workflow
 
 PostToolUse hooks (lint, test) do not run inside subagents. After each subagent task completes, the main session MUST run verification before committing:
