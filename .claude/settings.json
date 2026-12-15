@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "plansDirectory": "./tmp/plans",
   "env": {
     "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB": "1"
@@ -23,9 +24,6 @@
     "deny": [
       "Bash(pnpm dlx *)",
       "Bash(rm *)",
-      "Bash(rm -r *)",
-      "Bash(rm -rf *)",
-      "Bash(rm -fr *)",
       "Bash(rmdir *)",
       "Bash(unlink *)",
       "Bash(shred *)",
@@ -37,6 +35,13 @@
       "Bash(wget *)",
       "Bash(git push --force *)",
       "Bash(git reset --hard *)",
+      "Bash(git * --no-verify*)",
+      "Bash(git commit -n *)",
+      "Bash(git commit * -n *)",
+      "Bash(git commit * -n)",
+      "Bash(LEFTHOOK=* *)",
+      "Bash(* LEFTHOOK=*)",
+      "Bash(pnpm approve-builds:*)",
       "Bash(osascript *)",
       "Bash(ssh *)",
       "Bash(scp *)",
@@ -56,19 +61,14 @@
       "Bash(* ~/.npmrc)",
       "Read(./.env)",
       "Edit(./.env)",
-      "Write(./.env)",
       "Read(./.env.*)",
       "Edit(./.env.*)",
-      "Write(./.env.*)",
       "Read(./**/.env)",
       "Read(./**/.env.*)",
       "Edit(./lefthook.yaml)",
-      "Write(./lefthook.yaml)",
-      "Write(docs/superpowers/**)",
       "Edit(docs/superpowers/**)",
       "Read(/secrets/**)",
       "Edit(/secrets/**)",
-      "Write(/secrets/**)",
       "Read(~/.netrc)",
       "Read(~/.npmrc)",
       "Read(~/.ssh/**)",
@@ -76,11 +76,18 @@
       "Read(~/.git-credentials)",
       "Read(~/.config/gh/**)",
       "Edit(~/.zshrc)",
-      "Write(~/.zshrc)",
-      "Edit(~/.bashrc)",
-      "Write(~/.bashrc)"
+      "Edit(~/.bashrc)"
     ],
-    "disableBypassPermissionsMode": "disable"
+    "disableBypassPermissionsMode": "disable",
+    "ask": [
+      "Edit(/pnpm-workspace.yaml)",
+      "Edit(/eslint.config.ts)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.secretlintrc.json)",
+      "Edit(/.github/workflows/**)",
+      "Edit(/REVIEW.md)"
+    ]
   },
   "hooks": {
     "UserPromptSubmit": [
