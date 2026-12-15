@@ -1,3 +1,6 @@
 allowBuilds:
   esbuild: true
   lefthook: true
+
+# 乗っ取られて公開された版が、見つかって取り下げられるまでの時間を置くため
+minimumReleaseAge: 1440 # 1 日（分）
