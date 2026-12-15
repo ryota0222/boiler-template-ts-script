@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - uses: jdx/mise-action@dad1bfd3df957f44999b559dd69dc1671cb4e9ea # v4.2.1
         with:
@@ -49,6 +50,9 @@ jobs:
 
       - name: Actionlint
         run: pnpm run lint:actions
+
+      - name: workflow の拡張子が .yaml か確かめる
+        run: test -z "$(git ls-files '.github/workflows/*.yml')"
 
       - name: ShellCheck
         run: pnpm run lint:sh
