@@ -2,78 +2,47 @@
 
 TypeScript スクリプト開発用のボイラープレートテンプレート。
 
-## 必要なツール
-
-| ツール  | バージョン | 備考                    |
-| ------- | ---------- | ----------------------- |
-| mise    | 最新       | バージョン管理ツール    |
-| Node.js | 24.x       | `.mise.toml` で管理     |
-| pnpm    | 10.x       | `packageManager` で管理 |
-
 ## セットアップ
 
-### 1. Node.js のインストール
+[mise](https://mise.jdx.dev/) を用意し、リポジトリのルートで実行します。`mise install` で Node.js 24、pnpm 10、Claude Code のフックに必要な jq などを導入します。
 
 ```bash
 mise install
-```
-
-### 2. パッケージのインストール
-
-```bash
 pnpm install
-```
-
-### 3. Git Hooks のインストール
-
-```bash
 pnpm exec lefthook install
-```
-
-### 4. ビルド
-
-```bash
 pnpm run build
 ```
 
-## テストの実施方法
-
-### 単体テスト
+## サンプルの実行
 
 ```bash
-pnpm test
+mkdir -p tmp
+printf '%s\n' '{"name":"太郎"}' > tmp/greeting.json
+pnpm run dev --input tmp/greeting.json
 ```
 
-### カバレッジ付きテスト
-
-```bash
-pnpm run test:coverage
-```
-
-## 開発モード（TypeScript 直接実行）
-
-```bash
-pnpm run dev
-```
+`こんにちは、太郎さん` と表示されます。ビルド後の実行方法と入力形式は [USAGE.md](./USAGE.md) を参照してください。
 
 ## スクリプト一覧
 
-| コマンド                 | 説明                       |
-| ------------------------ | -------------------------- |
-| `pnpm run build`         | tsup でビルド              |
-| `pnpm run typecheck`     | 型チェック                 |
-| `pnpm run lint`          | ESLint 実行                |
-| `pnpm run format`        | Prettier チェック          |
-| `pnpm run format:fix`    | Prettier 自動修正          |
-| `pnpm run lint:sh`       | ShellCheck 実行            |
-| `pnpm run format:sh`     | shfmt フォーマットチェック |
-| `pnpm run format:sh:fix` | shfmt 自動修正             |
-| `pnpm run test`          | テスト実行                 |
-| `pnpm run test:watch`    | テスト (watch モード)      |
-| `pnpm run test:coverage` | カバレッジ付きテスト       |
-| `pnpm run knip`          | 未使用コード検出           |
-| `pnpm run depcruise`     | 依存ルールチェック         |
-| `pnpm run dev`           | tsx で TypeScript 直接実行 |
+| コマンド                 | 説明                              |
+| ------------------------ | --------------------------------- |
+| `pnpm run build`         | tsup でビルド                     |
+| `pnpm run typecheck`     | 型チェック                        |
+| `pnpm run lint`          | ESLint 実行                       |
+| `pnpm run format`        | Prettier チェック                 |
+| `pnpm run format:fix`    | Prettier 自動修正                 |
+| `pnpm run lint:sh`       | ShellCheck 実行                   |
+| `pnpm run format:sh`     | shfmt フォーマットチェック        |
+| `pnpm run format:sh:fix` | shfmt 自動修正                    |
+| `pnpm run test`          | テスト実行                        |
+| `pnpm run test:watch`    | テスト (watch モード)             |
+| `pnpm run test:coverage` | カバレッジ付きテスト              |
+| `pnpm run test:cli`      | ビルド後に CLI の結合テストを実行 |
+| `pnpm run test:hooks`    | フックのテストを実行（jq が必要） |
+| `pnpm run knip`          | 未使用コード検出                  |
+| `pnpm run depcruise`     | 依存ルールチェック                |
+| `pnpm run dev`           | tsx で TypeScript 直接実行        |
 
 ## ファイル構成
 
@@ -81,7 +50,7 @@ pnpm run dev
 .
 ├── src/
 │   ├── index.ts             # CLI エントリーポイント
-│   ├── entities/            # 型定義・zod スキーマ
+│   ├── entities/            # 型定義・Zod スキーマ・純粋関数
 │   ├── gateways/            # 外部データソースとの I/O
 │   ├── controllers/         # 入力を受け取り Usecase を呼び出す
 │   ├── usecases/            # ビジネスロジック
@@ -112,12 +81,13 @@ pnpm run dev
 | ---------- | ----------------------------------------------------------------------------------------------- |
 | pre-commit | lint, format, typecheck, knip, depcruise, markdownlint, actionlint, shellcheck, shfmt, gitleaks |
 | commit-msg | commitlint (Conventional Commits)                                                               |
-| pre-push   | vitest                                                                                          |
+| pre-push   | Vitest（カバレッジ付き）、gitleaks                                                              |
 
 ## 技術スタック
 
 - **Runtime**: Node.js v24+ (ESM)
-- **Language**: TypeScript 5.x (strict mode)
+- **Language**: TypeScript 6.x (strict mode)
+- **CLI**: citty で引数を解析し、Zod で入力を検証。エラーは Effect の `Either` で扱う
 - **Build**: tsup
 - **Test**: Vitest + v8 coverage
 - **Lint**: ESLint (strict + stylistic + perfectionist)
@@ -125,19 +95,3 @@ pnpm run dev
 - **Git Hooks**: lefthook + commitlint
 - **Static Analysis**: knip (未使用コード検出) + dependency-cruiser (依存ルール)
 - **AI**: Claude Code (rules, hooks, settings)
-
-## オプション
-
-### Effect
-
-複雑なエラーハンドリング・依存性注入・並行処理が必要な場合に検討。
-
-```bash
-pnpm add effect
-```
-
-- 型安全なエラー（`Effect<Success, Error, Requirements>`）
-- `Context` / `Layer` による依存性注入
-- `Effect.Schema` で Zod を置き換え可能
-- 全面採用が前提（async/await との混在は非推奨）
-- 公式: [effect.website](https://effect.website/)

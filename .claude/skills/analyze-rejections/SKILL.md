@@ -1,6 +1,6 @@
 ---
 name: analyze-rejections
-description: Analyzes rejection/feedback patterns in tmp/rejections.jsonl. When 2+ similar entries are found, proposes a new rule for docs/rules/. Triggers proactively after capture-feedback or when PostToolUse hook notifies of a recorded rejection.
+description: Analyzes rejection/feedback patterns in tmp/rejections.jsonl. When 2+ similar entries are found, proposes a new rule for docs/rules/. Triggers proactively after capture-feedback.
 ---
 
 # Analyze Rejections
@@ -9,7 +9,6 @@ description: Analyzes rejection/feedback patterns in tmp/rejections.jsonl. When 
 
 Proactively trigger when:
 
-- The PostToolUse hook reports a rejection was recorded (additionalContext mentions rejections.jsonl)
 - The capture-feedback skill has just recorded a new entry
 - The user explicitly asks to analyze rejections
 

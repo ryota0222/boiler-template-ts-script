@@ -1,8 +1,10 @@
 #!/bin/bash
 set -o pipefail
 
-INPUT=$(cat)
-FILE_PATH=$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // empty')
+if ! FILE_PATH=$(jq -ers 'if length == 1 then .[0].tool_input.file_path | strings else empty end' 2> /dev/null); then
+  echo "フックの入力を解析できません。jq（mise install）と入力 JSON を確認してください。" >&2
+  exit 2
+fi
 
 [ -z "$FILE_PATH" ] && exit 0
 [ -f "$FILE_PATH" ] || exit 0

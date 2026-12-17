@@ -1,8 +1,10 @@
 #!/bin/bash
 set -o pipefail
 
-INPUT=$(cat)
-PROMPT=$(printf '%s' "$INPUT" | jq -r '.prompt // empty')
+if ! PROMPT=$(jq -ers 'if length == 1 then .[0].prompt | strings else empty end' 2> /dev/null); then
+  echo "フックの入力を解析できません。jq（mise install）と入力 JSON を確認してください。" >&2
+  exit 2
+fi
 
 [ -z "$PROMPT" ] && exit 0
 
