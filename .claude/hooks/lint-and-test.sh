@@ -1,7 +1,9 @@
 #!/bin/bash
 
-INPUT=$(cat)
-FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty')
+if ! FILE_PATH=$(jq -ers 'if length == 1 then .[0].tool_input.file_path | strings else empty end' 2> /dev/null); then
+  echo "フックの入力を解析できません。jq（mise install）と入力 JSON を確認してください。" >&2
+  exit 2
+fi
 
 if [[ "$FILE_PATH" != *.ts ]]; then
   exit 0
@@ -26,8 +28,5 @@ if ! TEST_OUTPUT=$(cd "$CLAUDE_PROJECT_DIR" && pnpm exec vitest run 2>&1); then
 fi
 
 if [ -n "$RESULTS" ]; then
-  CONTEXT=$(echo -e "$RESULTS" | jq -Rs .)
-  echo "{\"additionalContext\": $CONTEXT}"
+  printf '%b' "$RESULTS" | jq -Rs '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: .}}'
 fi
-
-exit 0

@@ -17,6 +17,8 @@
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "test": "vitest run",
+    "test:cli": "pnpm run build && node --test tests/cli.test.mjs",
+    "test:hooks": "node --test tests/hooks.test.mjs",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "knip": "knip",
