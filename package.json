@@ -61,7 +61,7 @@
     "eslint-plugin-perfectionist": "^5.14.0",
     "jiti": "^2.7.0",
     "knip": "^6.56.0",
-    "lefthook": "^2.3.2",
+    "lefthook": "^2.3.3",
     "markdownlint-cli2": "^0.24.2",
     "prettier": "^3.10.2",
     "secretlint": "^13.1.0",
